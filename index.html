@@ -277,7 +277,7 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
     <section class="view active" id="profile">
       <p class="eyebrow">Profile</p>
       <p class="hero-line">Hi, I'm Gilang. I build mobile apps for <em>auctions, payments</em> and field work.</p>
-      <p class="about">I'm a Mobile Developer based in Depok, Indonesia, with 6+ years of experience. I started in native Android in 2019 and have worked in Flutter since 2020. Right now I'm at PT Serasi Autoraya, rewriting the IBID auction app from scratch as v3.0, as its only code contributor, after helping migrate the platform from native Android and iOS to Flutter with zero downtime. I care about transaction reliability, security and performance.</p>
+      <p class="about">I'm a Mobile Developer based in Depok, Indonesia, with 6+ years of experience. I started in native Android in 2019 and have worked in Flutter since 2020. Right now I'm at PT Serasi Autoraya, rewriting the IBID auction app from scratch as v3.0, as the main code contributor, after helping migrate the platform from native Android and iOS to Flutter with zero downtime. I care about transaction reliability, security and performance.</p>
       <div class="facts">
         <div class="fact"><span class="n">6+</span><span class="t">years in mobile, since 2019</span></div>
         <div class="fact"><span class="n">75%</span><span class="t">unit-test coverage on bidding logic</span></div>
@@ -313,8 +313,8 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
           </header>
           <dl class="pwr">
             <dt>Problem</dt><dd>v2.0 was built by a team where every developer worked in their own style. The project structure and the navigation library were poor choices, and the codebase became messy and hard to scale.</dd>
-            <dt>What I did</dt><dd><ul><li>Rewrote the app from scratch as the sole code contributor, using Clean Architecture, feature-based modularization managed with Melos, and BLoC.</li><li>Wrote AI-assisted development guidelines (Claude Code skills and markdown rule files) that encode the architecture layers, module boundaries and conventions.</li><li>Carried over from v2.0: root detection, USB debugging restrictions, SSL pinning, and Firebase Realtime Database listeners that only run on relevant screens.</li></ul></dd>
-            <dt class="res">Result</dt><dd>A stand-alone module per feature, so several developers can build in parallel without conflicts, and generated code follows the same conventions. In progress and not released yet. Unit testing and Amplitude analytics are planned for v3.0 and exist in v2.0.</dd>
+            <dt>What I did</dt><dd><ul><li>Rewrote the app from scratch as the main code contributor, using Clean Architecture and BLoC. I used feature-based modularization with Melos for a while, then moved to a layered architecture to fit the company's needs.</li><li>Wrote AI-assisted development guidelines (Claude Code skills and markdown rule files) that encode the architecture layers and conventions.</li><li>Carried over from v2.0: root detection, USB debugging restrictions, SSL pinning, and Firebase Realtime Database listeners that only run on relevant screens.</li></ul></dd>
+            <dt class="res">Result</dt><dd>A consistent structure across features, and generated code follows the same conventions. In progress and not released yet. Unit testing and Amplitude analytics are planned for v3.0 and exist in v2.0.</dd>
           </dl>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">BLoC</span><span class="tag">Clean Architecture</span><span class="tag">Melos</span><span class="tag">Firebase RTDB</span><span class="tag">SSL pinning</span></div>
           <p class="notice"><strong>Note:</strong> v3.0 is still in progress and is not released yet. The version currently on the Play Store and App Store is v2.0.</p>
@@ -372,8 +372,8 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
           </header>
           <dl class="pwr">
             <dt>Problem</dt><dd>Taxpayers needed to check their tax bills and pay them digitally.</dd>
-            <dt>What I did</dt><dd>Built the payment flows with Virtual Account and QRIS, and handled the Android and iOS releases: builds, signing, and submissions to Google Play and the App Store.</dd>
-            <dt class="res">Result</dt><dd>Taxpayers can pay tax bills through Virtual Account or QRIS, and I took each release from build to store submission.</dd>
+            <dt>What I did</dt><dd>Built the tax bill screens and handled Virtual Account and QRIS payments through the backend API responses, and handled the Android and iOS releases: builds, signing, and submissions to Google Play and the App Store.</dd>
+            <dt class="res">Result</dt><dd>Taxpayers can check and pay tax bills through Virtual Account or QRIS, and I took each release from build to store submission.</dd>
           </dl>
           <div class="tags"><span class="tag">QRIS</span><span class="tag">Virtual Account</span><span class="tag">Release management</span><span class="tag">Google Play</span><span class="tag">App Store</span></div>
         </article>
@@ -433,17 +433,17 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
         <p class="eyebrow">Case study</p>
         <h2>Why IBID v3.0 is modular</h2>
       </div>
-      <p class="about">v2.0 was built by a team, and the structure showed it. For v3.0 I rewrote the app alone and organized it so that several developers can build features at the same time without getting in each other's way.</p>
+      <p class="about">v2.0 was built by a team, and the structure showed it. For v3.0 I rewrote the app from scratch as the main code contributor and organized it so the code stays consistent from feature to feature.</p>
 
       <dl class="story">
         <dt>The problem in v2.0</dt>
         <dd>The project structure was a poor decision, and so was the navigation library, which was also implemented poorly. Early in development every developer worked in their own style, so the codebase became messy.</dd>
         <dt>The decision</dt>
-        <dd>Split the app into feature modules, backed by Clean Architecture and BLoC. I chose modularization for scalability and maintainability, and to reduce conflicts when several features are built in parallel.</dd>
+        <dd>Build the app on Clean Architecture and BLoC. I first used feature-based modularization with Melos for scalability and maintainability, then moved to a layered architecture when the company's needs changed.</dd>
         <dt>The rules</dt>
-        <dd>Each feature module must stand by itself. Anything shared lives in a shared feature module or the core module, and features pull those in through a path dependency in pubspec.yaml, managed with Melos.</dd>
+        <dd>In the modular setup, each feature module stood by itself. Shared code lived in a shared feature module or the core module, linked through a path dependency in pubspec.yaml and managed with Melos. The layered version keeps the same structure for every feature.</dd>
         <dt>Consistency</dt>
-        <dd>The same conventions apply in every module: how routes work, and how the data model, entity, use case, repository and data source are written. I wrote them into AI-assisted development guidelines (Claude Code skills and markdown rule files), so generated code follows them too.</dd>
+        <dd>The same conventions apply in every feature: how routes work, and how the data model, entity, use case, repository and data source are written. I wrote them into AI-assisted development guidelines (Claude Code skills and markdown rule files), so generated code follows them too.</dd>
       </dl>
 
       <figure class="arch" aria-label="Module diagram: independent feature modules, each with presentation, domain and data layers, depend on a shared feature module and a core module through path dependencies.">
@@ -483,7 +483,7 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
           <div class="module base"><h3>Shared feature</h3><p>Used by more than one feature</p></div>
           <div class="module base"><h3>Core</h3><p>Common foundation for every module</p></div>
         </div>
-        <figcaption>IBID v3.0 module structure</figcaption>
+        <figcaption>Module structure used earlier in IBID v3.0, with Melos</figcaption>
       </figure>
     </section>
 
@@ -575,13 +575,13 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
             <h3>Mobile Developer</h3>
             <p class="co">PT Serasi Autoraya (PT Balai Lelang Serasi)</p>
             <ul>
-              <li>Rewrote the IBID auction app from scratch as v3.0 with Clean Architecture, modularization and BLoC, as sole code contributor.</li>
-              <li>Created AI-assisted development guidelines that keep generated code consistent with the project architecture.</li>
-              <li>Migrated the core auction platform from native Android and iOS to Flutter (v2.0) with the mobile team, keeping all existing features working with zero downtime.</li>
-              <li>Set up the unit-testing framework and raised coverage to 75%, focused on critical business logic behind high-value bidding transactions.</li>
-              <li>Instrumented 152 analytics events in Amplitude to investigate suspicious bidding activity and guide product decisions.</li>
-              <li>Used lifecycle-aware Firebase Realtime Database listeners to reduce battery and mobile data usage.</li>
-              <li>Hardened the app against fraud with root detection, USB debugging restrictions and SSL pinning.</li>
+              <li>Rewriting the IBID auction app from scratch as v3.0 with Clean Architecture and BLoC, as the main code contributor. Used feature-based modularization with Melos for a while, then moved to a layered architecture to fit the company's needs.</li>
+              <li>Part of the mobile team that migrated the auction app from native Android and iOS to Flutter (v2.0), with zero downtime.</li>
+              <li>Set up the unit-testing framework and raised coverage to 75%, focused on the logic behind high-value bidding transactions.</li>
+              <li>Added 152 analytics events in Amplitude to investigate suspicious bidding activity reported through user complaints and to support product decisions, and monitored crashes with Firebase Crashlytics.</li>
+              <li>Added API caching (IBID Point and buyer profile) and limited Firebase Realtime Database listeners to the screens that need them, to save battery and data.</li>
+              <li>Added anti-fraud protections: root detection, USB debugging restrictions, and SSL pinning.</li>
+              <li>Wrote guidelines for Claude Code so the code it generates follows the project's architecture.</li>
             </ul>
           </div>
         </article>
@@ -593,7 +593,7 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
             <ul>
               <li>Started on contract (01/2022 to 12/2022), then continued full-time from 01/2023.</li>
               <li>Built LanggananTa, a super app for regional governments with five sub-apps: Pasar, Sentral UMKM, E-Katalog, E-Katalog Lokal, and Layanan Pajak &amp; Retribusi.</li>
-              <li>Built Layanan Pajak, where taxpayers check tax bills and pay through Virtual Account or QRIS, and handled its Android and iOS releases (builds, signing, Google Play and App Store submissions).</li>
+              <li>Built Layanan Pajak, where taxpayers check tax bills and handle Virtual Account or QRIS payments through the backend API responses, and handled its Android and iOS releases (builds, signing, Google Play and App Store submissions).</li>
               <li>Developed two Android EDC apps for field officers, Simpada: Retribusi (garbage and market levies) and TMD Spark (parking enforcement), accepting cash, QRIS and debit, with thermal printer and scanner integration.</li>
               <li>Managed complex app state across modules using BLoC, Cubit and MobX.</li>
             </ul>
