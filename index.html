@@ -280,7 +280,7 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
       <p class="about">I'm a Mobile Developer based in Depok, Indonesia, with 6+ years of experience. I started in native Android in 2019 and have worked in Flutter since 2020. At PT Serasi Autoraya, I helped migrate the auction platform from native Android and iOS to Flutter with zero downtime, and I work on the app's security, performance and monitoring. I also redesigned the architecture for v3.0, which is development-complete and waiting for QA testing.</p>
       <div class="facts">
         <div class="fact"><span class="n">6+</span><span class="t">years in mobile, since 2019</span></div>
-        <div class="fact"><span class="n">75%</span><span class="t">unit-test coverage on bidding logic</span></div>
+        <div class="fact"><span class="n">80%+</span><span class="t">unit-test coverage on domain, data, and network layers (about 42% overall)</span></div>
         <div class="fact"><span class="n">152</span><span class="t">analytics events instrumented</span></div>
         <div class="fact"><span class="n">0</span><span class="t">downtime in the Flutter migration</span></div>
       </div>
@@ -327,7 +327,7 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
           <dl class="pwr">
             <dt>Problem</dt><dd>The auction platform ran as two separate native apps, one for Android and one for iOS.</dd>
             <dt>What I did</dt><dd><ul><li>Migrated both to a single Flutter codebase with the mobile team, using BLoC for state management.</li><li>Set up the unit-testing framework, focused on critical business logic behind high-value bidding transactions.</li><li>Instrumented 152 Amplitude events.</li><li>Added root detection, USB debugging restrictions, SSL pinning and lifecycle-aware Firebase listeners (lower battery and data use).</li></ul></dd>
-            <dt class="res">Result</dt><dd>All existing features kept working, with zero downtime. This is the version on the Play Store and App Store today. Coverage reached 75% on bidding logic, and the analytics data is used to investigate suspicious bidding flagged through user complaints and to guide product decisions.</dd>
+            <dt class="res">Result</dt><dd>All existing features kept working, with zero downtime. This is the version on the Play Store and App Store today. Unit tests cover over 80% of the domain, data, and network layers (about 42% overall), and the analytics data is used to investigate suspicious bidding flagged through user complaints and to guide product decisions.</dd>
           </dl>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">BLoC</span><span class="tag">Native Android</span><span class="tag">Native iOS</span><span class="tag">Migration</span><span class="tag">Unit testing</span><span class="tag">Amplitude</span></div>
           <div class="shots" role="group" aria-label="IBID v2.0 screenshots">
@@ -575,8 +575,9 @@ footer { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted);
             <h3>Mobile Developer</h3>
             <p class="co">PT Serasi Autoraya (PT Balai Lelang Serasi)</p>
             <ul>
+              <li>Meet regularly with product owners and stakeholders to clarify requirements before features are built.</li>
               <li>Part of the mobile team that migrated the auction app from native Android and iOS to a single Flutter codebase (v2.0), with zero downtime.</li>
-              <li>Set up unit tests for the bidding logic and raised coverage to 75%.</li>
+              <li>Wrote unit tests for the domain, data, and network layers with over 80% coverage (about 42% overall).</li>
               <li>Added 152 Amplitude events to trace suspicious bidding activity reported by users. Crashes are monitored with Firebase Crashlytics.</li>
               <li>Added API caching (IBID Point and buyer profile) and limited Firebase Realtime Database listeners to the screens that need them, to save battery and data.</li>
               <li>Added anti-fraud protections: root detection, USB debugging restrictions, and SSL pinning.</li>
